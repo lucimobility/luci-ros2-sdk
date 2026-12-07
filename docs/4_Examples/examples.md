@@ -61,6 +61,10 @@ Foxglove doesn't come with a pre-built layout, so add panels for the topics you 
 
 <!-- TODO: add a provided Foxglove layout file (e.g. foxglove/luci-foxglove.json), analogous to rviz/pcl-all-sensors.rviz, and reference it here as a quick-start option. -->
 
+The node also publishes /luci/odom: the chair's pose since LUCI started, plus its speed and turn rate. To see the chair move in a 3D view, turn on the odom to base_link transform. Run the node with the --publish-odom-tf switch:
+
+`ros2 run luci_grpc_interface grpc_interface_node -a <chair-ip-address> --publish-odom-tf`
+
 ## Example 2 Send Data to LUCI
 
 **Step 1**: Open a fresh terminal and source ros2
