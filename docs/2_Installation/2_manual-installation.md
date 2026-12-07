@@ -154,7 +154,7 @@ To check the version of a given package run
 
 `apt show [package-name]`
 
-For examble to check the basic-teleop package you would run
+For example to check the basic-teleop package you would run
 
 `apt show ros-humble-luci-messages`
 
@@ -183,7 +183,7 @@ LUCI is proud to have the SDK packages open-source. If you want to make specific
 2. `cd ros_ws`
 3. Make a project directory `mkdir luci_ros2/src`
 4. `cd luci_ros2/src`
-5. Clone the repositories you need. At a minimum, you will need luci_grpc_interface and luci_messages to communicate with LUCI. If you need TF, you can also clone the tf_transforms repository we provide.
+5. Clone the repositories you need. At a minimum, you will need luci_grpc_interface and luci_messages to communicate with LUCI. If you need TF, you can also clone the luci-ros2-transforms repository we provide.
    - luci-ros2-grpc - `git clone https://github.com/lucimobility/luci-ros2-grpc.git`
    - luci-ros2-msgs - `git clone https://github.com/lucimobility/luci-ros2-msgs.git`
    - luci-ros2-transforms - `git clone https://github.com/lucimobility/luci-ros2-transforms.git`
@@ -208,7 +208,7 @@ ros_ws
         └── luci-ros2-msgs
 ```
 
-> **Note: Currently only Ubuntu focal (22.04/20.04) with ROS Humble is supported. If you need support for another Linux/Ubuntu version please submit an issue card in the [SDK Repo](https://github.com/lucimobility/luci-ros2-sdk)**
+> **Note: Currently only Ubuntu Jammy & Focal (22.04/20.04) with ROS Humble is supported. If you need support for another Linux/Ubuntu version please submit an issue card in the [SDK Repo](https://github.com/lucimobility/luci-ros2-sdk)**
 
 ## Test the install
 

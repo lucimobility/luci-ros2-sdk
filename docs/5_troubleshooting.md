@@ -31,3 +31,17 @@ If you had another version of grpc or protobuf on your system before it is criti
    2. If the chair seems to be constantly disengaging and reengaging its solenoid breaks then its likely you are sending remote joystick calls to the chair slower than 10hz and the chair is timing out. This can be due to a bad network/ router or the computer not keeping up with processing. Check the logs in the logs folder in the directory you are building the package. See [https://colcon.readthedocs.io/en/released/user/log-files.html](https://colcon.readthedocs.io/en/released/user/log-files.html) for more help on colcon logs, and see if the timestamps between remote joystick calls is faster than 10hz
 
    3. Make sure both your computer and the LUCI unit is on a 5Ghz wifi network, and that LUCI is not jumping over to a 2.4Ghz network. The easiest way to ensure this is to make sure the only wifi LUCI knowns about is a 5Ghz one from the Setup-Tool.
+
+4. I'm not getting any `/luci/odom` messages?
+
+   1. The node only publishes `/luci/odom` while the pose is valid. When it is not valid, it logs `AHRS pose is not valid, not publishing /luci/odom` every 5 seconds, and speed and turn rate are not published either
+
+   2. The pose needs an IMU heading and encoder data from LUCI. A chair without wheel encoders never has a valid pose, so it never publishes `/luci/odom`
+
+   3. A LuciCore version that does not send the pose gives the same result. Check the compatibility table in the README
+
+5. I can't see the chair in a 3D view, or the `odom` frame doesn't exist?
+
+   1. The `odom` to `base_link` transform is off by default. Start the node with `--publish-odom-tf`, or turn it on while it is running with `ros2 param set /interface publish_odom_tf true`
+
+   2. If another source, for example a navigation stack with its own odometry, already publishes `odom` to `base_link`, leave it off. A frame can only have one parent, so two publishers of the same transform conflict
