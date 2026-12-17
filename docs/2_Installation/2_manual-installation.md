@@ -148,6 +148,13 @@ sudo apt install ros-humble-luci-third-party
 sudo apt install ros-humble-luci-transforms
 ```
 
+The Third Party repo also has two stand-alone packages. They are optional, and are already installed in the SDK Docker image:
+
+```bash
+sudo apt install ros-humble-luci-full-camera-pointcloud
+sudo apt install ros-humble-twist-to-joystick-converter
+```
+
 After each install you should see it downloaded the version of the package that matches the version number listed in the versions.json file
 
 To check the version of a given package run
