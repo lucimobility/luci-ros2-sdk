@@ -7,6 +7,8 @@ The LUCI ROS2 packages are served as an apt repository at <https://sdk.luci.com/
 1. Releasing a package repo (`luci-ros2-msgs`, `luci-ros2-grpc`, `luci-ros2-transforms`, `luci-ros2-third-party`, `luci-ros2-keyboard-teleop`) builds and signs its `.deb` and uploads it to `ros2/apt/pool/main/<package>/` in the bucket. Its workflow then starts the `Publish Apt Index` workflow in this repo.
 2. `Publish Apt Index` runs `publish-apt-index.sh`, which rebuilds the index (`dists/`) from every `.deb` in the pool, signs it with the archive key, uploads it and clears the CloudFront cache for it. It also runs nightly, in case a package repo's request to run it was lost.
 
+The `luci-ros2-third-party` release publishes three packages, because its build script builds a `.deb` for each: `ros-humble-luci-third-party`, `ros-humble-luci-full-camera-pointcloud` and `ros-humble-twist-to-joystick-converter`. The two stand-alone packages keep their own versions (0.1.0 at first), which are not the repo's release version, so pin them separately in `release/versions.json`.
+
 Packages are never removed from the pool, so every released version stays installable with `apt install <package>=<version>-0jammy`.
 
 ## Users

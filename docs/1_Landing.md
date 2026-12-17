@@ -40,6 +40,16 @@ Due to the high volume of data being transmitted over the network when running t
 
 There are several individual packages that are designed to be as separate as possible (though some internal dependencies do exist) so that each package can be run individually depending on the feature set and level of LUCI input needed.
 
+| Package | What it does |
+| --- | --- |
+| `luci_messages` | The LUCI message types used by every other package |
+| `luci_grpc_interface` | Connects ROS 2 to LUCI. Publishes sensor, odometry and IMU data and sends joystick commands. You will almost always use this one |
+| `luci_transforms` | Publishes where each LUCI sensor sits on the chair |
+| `luci_basic_teleop` | Drive the chair from the keyboard |
+| `luci_third_party` | Launch files and URDF for the chair, plus community contributions |
+| `luci_full_camera_pointcloud` | Combines the left, right and rear depth cameras into one point cloud. Part of the [Third Party](./3_Packages/Third%20Party/third_party_package.md) packages |
+| `twist_to_joystick_converter` | Turns `cmd_vel` velocity commands from navigation stacks and teleop tools into LUCI joystick commands. Part of the [Third Party](./3_Packages/Third%20Party/third_party_package.md) packages. Read its safety notes before driving a chair |
+
 ## Versioning
 
 This SDK is a combination of multiple individual packages. Each package is a separate repo and as such has its own versioning number. The publicly provided SDK repo however is a holding place for examples and package documentation. As a developer using the SDK you will only need to concern yourself with that single repo and version. All binaries in a specific version will be tested against each other before any public release tag is generated.
