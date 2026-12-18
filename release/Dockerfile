@@ -62,6 +62,8 @@ RUN apt update && apt install -y jq bash && \
             [keyboard_teleop]='ros-humble-luci-basic-teleop' \
             [transforms]='ros-humble-luci-transforms' \
             [third_party]='ros-humble-luci-third-party' \
+            [luci_full_camera_pointcloud]='ros-humble-luci-full-camera-pointcloud' \
+            [twist_to_joystick_converter]='ros-humble-twist-to-joystick-converter' \
         ); \
         for key in \${!key_to_pkg[@]}; do \
             version=\$(jq -r --arg k \"\$key\" '.[\$k].version' /root/version.json | sed 's/^v//'); \
@@ -75,7 +77,9 @@ RUN apt-mark hold ros-humble-luci-basic-teleop \
     && apt-mark hold ros-humble-luci-grpc-interface \
     && apt-mark hold ros-humble-luci-messages \
     && apt-mark hold ros-humble-luci-third-party \
-    && apt-mark hold ros-humble-luci-transforms
+    && apt-mark hold ros-humble-luci-transforms \
+    && apt-mark hold ros-humble-luci-full-camera-pointcloud \
+    && apt-mark hold ros-humble-twist-to-joystick-converter
 
 RUN rm -f /root/version.json
 
